@@ -1,0 +1,101 @@
+import { EVENT_DATA } from '../data/eventData';
+import { Phone, Mail, MessageSquare, MapPin, Calendar, Clock } from 'lucide-react';
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-zinc-950 text-zinc-400 border-t border-zinc-800 text-sm">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+          
+          {/* Brand & Organizer */}
+          <div className="md:col-span-5 space-y-4">
+            <a href="#" id="footer-logo-link" className="inline-block bg-white rounded-md px-4 py-2.5 shadow-sm">
+              <img
+                src="/logo.png"
+                alt={`${EVENT_DATA.name} — ${EVENT_DATA.organizer}`}
+                className="h-16 sm:h-20 w-auto object-contain"
+              />
+            </a>
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
+              {EVENT_DATA.tagline} Empowering women of all ages to embrace health, endurance, and everyday fitness.
+            </p>
+          </div>
+
+          {/* Event Quick Facts */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Event Info
+            </h4>
+            <ul className="space-y-2 text-xs text-zinc-400">
+              <li className="flex items-center gap-2">
+                <Calendar className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0" />
+                <span>{EVENT_DATA.date}</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0" />
+                <span>{EVENT_DATA.time}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <span>Venue: {EVENT_DATA.venue}</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact & Support */}
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Contact & Inquiries
+            </h4>
+            <div className="space-y-2 text-xs">
+              <a
+                href={`https://wa.me/${EVENT_DATA.contact.whatsapp.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-zinc-300 hover:text-yellow-400 transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-yellow-400" />
+                <span>WhatsApp: {EVENT_DATA.contact.phone}</span>
+              </a>
+              <a
+                href={`mailto:${EVENT_DATA.contact.email}`}
+                className="flex items-center gap-2 text-zinc-300 hover:text-yellow-400 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-yellow-400" />
+                <span>{EVENT_DATA.contact.email}</span>
+              </a>
+              <a
+                href={`tel:${EVENT_DATA.contact.phone.replace(/[^0-9+]/g, '')}`}
+                className="flex items-center gap-2 text-zinc-300 hover:text-yellow-400 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-yellow-400" />
+                <span>{EVENT_DATA.contact.phone}</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>
+            © {currentYear} {EVENT_DATA.organizer}. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            {EVENT_DATA.navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="hover:text-zinc-300 transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
