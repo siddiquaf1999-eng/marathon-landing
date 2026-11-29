@@ -43,7 +43,7 @@ export default function AboutDetails() {
               <Reveal delay={100}>
                 <img
                   src="/logo.png"
-                  alt={`${EVENT_DATA.name} — ${EVENT_DATA.organizer}`}
+                  alt={`${EVENT_DATA.name} by ${EVENT_DATA.organizer}`}
                   className="w-64 sm:w-80 lg:w-full max-w-sm h-auto object-contain"
                 />
               </Reveal>

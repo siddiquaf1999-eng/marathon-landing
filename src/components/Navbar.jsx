@@ -26,7 +26,7 @@ export default function Navbar() {
           <a href="#" id="nav-logo" className="flex items-center focus:outline-none shrink-0">
             <img
               src={isScrolled ? '/logo.png' : '/logo-white.png'}
-              alt={`${EVENT_DATA.name} — ${EVENT_DATA.organizer}`}
+              alt={`${EVENT_DATA.name} by ${EVENT_DATA.organizer}`}
               className={`w-auto object-contain transition-all duration-300 ${
                 'h-16 sm:h-24'
               }`}

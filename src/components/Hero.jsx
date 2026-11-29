@@ -39,7 +39,7 @@ export default function Hero() {
           <p className="text-white/75 md:text-white/60 text-sm sm:text-lg leading-relaxed animate-hero-fade animation-delay-200">
             Join hundreds of women across the city for a morning of movement,
             strength, and community. Whether you're lacing up for the first time
-            or chasing a new personal best — this race is built for you.
+            or chasing a new personal best, this race is built for you.
           </p>
 
           {/* CTA */}
