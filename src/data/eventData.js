@@ -11,7 +11,7 @@ export const EVENT_DATA = {
   venue: "To Be Confirmed",
   contact: {
     phone: "+91 72070 57323",
-    email: "info@femalefitness247.com",
+    email: "info@fitnessmarathon.in",
     whatsapp: "+917207057323"
   },
   categories: [
